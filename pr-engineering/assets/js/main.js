@@ -121,8 +121,14 @@
       var t=WANT[picked];
       if(t){ ease.textContent=t[0]; submitBtn.textContent=t[1]; }
     }
-    wants.forEach(function(r){ r.addEventListener("change", syncWant); });
-    syncWant();
+    wants.forEach(function(r){
+      r.addEventListener("change", function(){
+        syncWant();
+        // 送信まで至らなくても、どの入口に関心が向いたかを見られるようにする
+        track("contact_option_select",{contact_option:r.value});
+      });
+    });
+    syncWant();   // 初期表示。既定の選択なので計測しない
   }
   f.addEventListener("submit",function(e){
     e.preventDefault();
@@ -151,7 +157,11 @@
         });
       })
       .then(function(){
-        track("generate_lead",{form_id:"request-form"});
+        // どの入口（資料／PR企画案／30分相談）から申し込まれたかを一緒に送る
+        var picked=(f.querySelector('input[name="want"]:checked')||{}).value;
+        var params={form_id:"request-form"};
+        if(picked) params.contact_option=picked;
+        track("generate_lead",params);
         f.reset();
         show("お申し込みありがとうございます。内容を確認のうえ、ご入力いただいたメールアドレス宛に担当者より資料をお送りします。");
         msg.setAttribute("tabindex","-1"); msg.focus();
