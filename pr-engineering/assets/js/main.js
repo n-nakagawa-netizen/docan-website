@@ -89,11 +89,41 @@
     msg.classList.toggle("is-error", !!isError);
     msg.textContent=text;
   }
-  f.querySelectorAll("[required]").forEach(function(i){
+  f.querySelectorAll("input, textarea, select").forEach(function(i){
     i.addEventListener(i.type==="checkbox" ? "change" : "input", function(){
       if(!isEmpty(i)) i.removeAttribute("aria-invalid");
     });
   });
+
+  // ご希望の内容に応じて、追加の項目・案内文・ボタンの文言を切り替える
+  // （資料請求の1つだけだと、資料請求欄まで来た人の多くが入力に進まなかったため）
+  var wants=[].slice.call(f.querySelectorAll('input[name="want"]'));
+  var ease=document.getElementById("form-ease");
+  if(wants.length && ease){
+    var conds=[].slice.call(f.querySelectorAll(".cond"));
+    var WANT={
+      "サービス資料":["必須のご入力は3項目（会社名・お名前・会社のメールアドレス）です。2営業日以内に、担当者より資料をメールでお送りします。","資料を請求する"],
+      "PR企画案（無料）":["必須のご入力は5項目です。与件を確認のうえ、1営業日でPR企画案をお送りします。","企画案を依頼する"],
+      "30分オンライン相談":["必須のご入力は3項目（会社名・お名前・会社のメールアドレス）です。担当者より、日程のご連絡を差し上げます。","相談を申し込む"]
+    };
+    function syncWant(){
+      var picked=(f.querySelector('input[name="want"]:checked')||{}).value;
+      conds.forEach(function(c){
+        var on=(c.dataset.for===picked);
+        c.hidden=!on;
+        // 隠している項目は必須から外す（外さないと送信できなくなる）
+        c.querySelectorAll("input, textarea, select").forEach(function(i){
+          if(i.dataset.optional==="1") return;
+          if(on){ i.setAttribute("required",""); }
+          else { i.removeAttribute("required"); i.removeAttribute("aria-invalid"); }
+        });
+      });
+      var t=WANT[picked];
+      if(t){ ease.textContent=t[0]; submitBtn.textContent=t[1]; }
+    }
+    wants.forEach(function(r){ r.addEventListener("change", syncWant); });
+    syncWant();
+  }
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var req=[].slice.call(f.querySelectorAll("[required]"));

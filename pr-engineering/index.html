@@ -23,28 +23,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<!-- 自分の閲覧の除外：?notrack=1 を一度開いたブラウザでは GA4・Clarity を動かさない（?notrack=0 で解除）。印はそのブラウザの localStorage にだけ残す -->
-<script>
-  (function () {
-    var key = "docan_notrack", m = location.search.match(/[?&]notrack=([01])(&|$)/), off = false;
-    try {
-      if (m) { if (m[1] === "1") localStorage.setItem(key, "1"); else localStorage.removeItem(key); }
-      off = localStorage.getItem(key) === "1";
-    } catch (e) { off = !!(m && m[1] === "1"); }
-    window.docanNoTrack = off;
-    if (off) window["ga-disable-G-6XGNHTK50G"] = true;
-    if (m) document.addEventListener("DOMContentLoaded", function () {
-      var d = document.createElement("div");
-      d.textContent = off ? "このブラウザの閲覧は計測（GA4・Clarity）から除外されています" : "このブラウザの閲覧を計測に戻しました";
-      d.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#111;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;line-height:1.5;max-width:calc(100% - 32px);box-shadow:0 4px 16px rgba(0,0,0,.25)";
-      document.body.appendChild(d);
-      setTimeout(function () { d.remove(); }, 6000);
-    });
-  })();
-</script>
 <!-- GA4（docaninc.com と同じプロパティ）。ローカル確認時のアクセスを計測に混ぜないよう docaninc.com 上でだけ読み込む -->
 <script>
-  if (/(^|\.)docaninc\.com$/.test(location.hostname) && !window.docanNoTrack) {
+  if (/(^|\.)docaninc\.com$/.test(location.hostname)) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ dataLayer.push(arguments); };
     var ga = document.createElement("script");
@@ -59,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700;900&family=Inter:wght@900&display=swap">
 <link rel="stylesheet" href="assets/css/style.css?v=20261005f">
-<link rel="stylesheet" href="assets/css/bold.css?v=20261020">
+<link rel="stylesheet" href="assets/css/bold.css?v=20261201">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -150,7 +131,7 @@
       "name": "費用はどのくらいかかりますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ご支援の範囲や期間によって異なります。"
+        "text": "支援する業務の範囲と期間によって変わるため、一律の金額は掲載していません。費用は「基盤構築（一括）」と「発展的パートナーシップ（月額）」の2つで構成され、対象とする業務領域の数、Skillの本数、研修やレポートの頻度によって決まります。はじめに広報業務の棚卸しをして、必要な範囲を決めてからお見積りします。資料のご請求、オンラインでのご相談、PR企画案の作成までは、費用はいただきません（いずれもお申し込み内容を確認のうえお受けしています）。ご予算の目安が決まっている場合は、その範囲でできる設計をお持ちします。なお、Claude（Team／Enterprise等）の利用料は御社とAnthropic社（または正規代理店）との直接契約となるため、どかんの費用には含まれません。"
       }
     }
   ]
@@ -158,7 +139,7 @@
 </script>
 <!-- Microsoft Clarity（ヒートマップ・セッション録画）。ローカル確認を計測に混ぜないよう docaninc.com 上でだけ読み込む -->
 <script>
-  if (/(^|\.)docaninc\.com$/.test(location.hostname) && !window.docanNoTrack) {
+  if (/(^|\.)docaninc\.com$/.test(location.hostname)) {
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -578,11 +559,51 @@
   </div>
 </section>
 <section class="s s-tint" id="request">
+  <div class="wrap">
+    <div class="request-head reveal">
+      <p class="label">Contact</p>
+      <h2>ご相談・資料のご請求</h2>
+      <p class="request-lead">目的に合わせて、3つの入口をご用意しています。いずれも費用はかかりません。</p>
+    </div>
+    <ul class="doors">
+      <li class="door">
+        <p class="door-k">01</p>
+        <h3>サービス資料がほしい</h3>
+        <p class="door-d">導入の背景から支援内容、進め方までをまとめた資料です。社内検討にそのままお使いいただけます。</p>
+        <p class="door-m">ご入力3項目／<b>2営業日以内</b>にメールでお送りします</p>
+      </li>
+      <li class="door door-pick">
+        <p class="door-k">02</p>
+        <h3>自社向けのPR企画案がほしい</h3>
+        <p class="door-d">「誰に、どう思われたいか」から考えるPR企画案を、1本お作りします。</p>
+        <p class="door-m">与件2問／<b>1営業日</b>でお届け・月10社まで</p>
+      </li>
+      <li class="door">
+        <p class="door-k">03</p>
+        <h3>30分オンラインで相談したい</h3>
+        <p class="door-d">いまの広報体制をうかがったうえで、できることと進め方をお話しします。</p>
+        <p class="door-m">ご希望の時間帯をご記入ください</p>
+      </li>
+    </ul>
+  </div>
   <div class="wrap request">
     <div>
-      <p class="label">Request</p>
-      <h2>サービス資料の<br>ご請求</h2>
-      <p class="request-lead">社内検討にそのままお使いいただける資料です。導入の背景から支援内容、進め方までをまとめています。</p>
+      <div class="plan-offer reveal">
+        <p class="label">Free</p>
+        <h3>御社のPR企画案を、1本お作りします</h3>
+        <p>「誰に、どう思われたいか」から考えるPR企画案を、無料でお作りします。与件をいただいてから<b>1営業日</b>でお送りします。お届けする企画案は、次の6部構成です。</p>
+        <ol class="plan-steps">
+          <li><b>いまの見られ方</b><span>これまでの発信から、いまどう見られているか</span></li>
+          <li><b>パーセプション設計</b><span>誰のどんな認識を、どう書き換えるか</span></li>
+          <li><b>PRシナリオ</b><span>キーワード案とコアメッセージ</span></li>
+          <li><b>タイミングと施策</b><span>いつ、どの経路で仕掛けるか</span></li>
+          <li><b>ファクトと裏付け</b><span>記事になる数字をどうつくるか</span></li>
+          <li><b>計画・リスク・次の一手</b><span>ロードマップと、先に潰しておく穴</span></li>
+        </ol>
+        <p class="plan-note">この企画案は、<b>御社の環境で動くSkillと同じ手順</b>でつくります。PRエンジニアリングがどんな成果物を出すのかを、資料を読むより先に、御社の事業でご確認いただけます。</p>
+        <p class="fine">※ご提供は月10社までとさせていただいています。お申し込み内容を確認のうえお受けするため、ご希望に添えない場合があります。</p>
+      </div>
+      <p class="toc-head">サービス資料の目次</p>
       <ul class="toc">
         <li>AI時代の広報を取り巻く環境</li>
         <li>PRエンジニアリングという提案</li>
@@ -601,22 +622,37 @@
       <input type="hidden" name="_subject" value="【PRエンジニアリングLP】サービス資料のご請求">
       <input type="hidden" name="source" value="pr-engineering-lp">
       <div class="hp" aria-hidden="true"><label for="f-gotcha">この欄は入力しないでください</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <fieldset class="pick">
+        <legend>ご希望の内容<span class="req">必須</span></legend>
+        <label class="pick-opt"><input type="radio" name="want" value="サービス資料" data-label="ご希望の内容" checked><span>サービス資料がほしい</span></label>
+        <label class="pick-opt"><input type="radio" name="want" value="PR企画案（無料）"><span>自社向けのPR企画案を作ってほしい（無料・月10社まで）</span></label>
+        <label class="pick-opt"><input type="radio" name="want" value="30分オンライン相談"><span>30分のオンラインで相談したい</span></label>
+      </fieldset>
       <div class="row2">
         <div class="field"><label for="f-company">会社名<span class="req">必須</span></label><input id="f-company" name="company" autocomplete="organization" required data-label="会社名"></div>
         <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" autocomplete="name" required data-label="お名前"></div>
       </div>
       <div class="field"><label for="f-email">会社のメールアドレス<span class="req">必須</span></label><input id="f-email" name="email" type="email" autocomplete="email" required data-label="会社のメールアドレス"></div>
+      <div class="cond" data-for="PR企画案（無料）" hidden>
+        <div class="field"><label for="f-biz">事業・商品／サービス<span class="req">必須</span></label><textarea id="f-biz" name="biz" rows="2" data-label="事業・商品／サービス" placeholder="1〜2行でけっこうです"></textarea></div>
+        <div class="field"><label for="f-perception">誰に、どう思われたい状態をつくりたいですか<span class="req">必須</span></label><textarea id="f-perception" name="perception" rows="2" data-label="どう思われたいか"></textarea></div>
+      </div>
+      <div class="cond" data-for="30分オンライン相談" hidden>
+        <div class="field"><label for="f-slot">ご希望の時間帯<span class="opt">任意</span></label><input id="f-slot" name="slot" data-label="ご希望の時間帯" data-optional="1" placeholder="例：平日午後／水曜以外"></div>
+      </div>
       <div class="row2">
         <div class="field"><label for="f-role">お立場<span class="opt">任意</span></label>
           <select id="f-role" name="role"><option value="">選択してください</option><option>広報・PR担当</option><option>マーケティング担当</option><option>広報・マーケティング責任者</option><option>経営者・役員</option><option>その他</option></select></div>
         <div class="field"><label for="f-team">広報の体制<span class="opt">任意</span></label>
           <select id="f-team" name="team"><option value="">選択してください</option><option>1名</option><option>2〜3名</option><option>4名以上</option><option>専任なし（兼務）</option></select></div>
       </div>
+      <div class="field"><label for="f-budget">ご予算の目安<span class="opt">任意</span></label>
+        <select id="f-budget" name="budget"><option value="">選択してください</option><option>決まっている</option><option>社内で検討中</option><option>未定</option></select></div>
       <div class="consent"><input id="f-consent" name="consent" type="checkbox" value="同意する" required data-label="プライバシーポリシーへの同意"><label for="f-consent"><a href="https://www.docaninc.com/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></label></div>
-      <p class="form-ease">必須のご入力は3項目（会社名・お名前・会社のメールアドレス）です。</p>
+      <p class="form-ease" id="form-ease">必須のご入力は3項目（会社名・お名前・会社のメールアドレス）です。2営業日以内に、担当者より資料をメールでお送りします。</p>
       <button class="btn btn-primary btn-submit" type="submit">資料を請求する</button>
       <p class="fine">ご入力いただいた情報は、資料の送付およびサービスに関するご案内にのみ利用します（<a href="https://www.docaninc.com/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
-      <p class="fine">※お申し込み内容を確認のうえ、担当者より資料をメールでお送りします。競合他社など、当社が資料提供を適切ではないと判断した場合には、ご提供をお控えすることがあります。ご了承ください。</p>
+      <p class="fine-min">※競合他社など、当社が資料提供を適切ではないと判断した場合には、ご提供をお控えすることがあります。ご了承ください。</p>
       <p class="toast" id="request-msg" role="status" hidden></p>
     </form>
   </div>
@@ -632,7 +668,7 @@
       <details><summary>社内にエンジニアがいなくても使えますか？</summary><p>はい。Claude Code・Claude Coworkのどちらもデスクトップアプリがあり、日々の業務は自然言語の指示だけで進められます。ファイルの整理や資料づくり、毎日・毎週の定型業務まで任せられるので、広報担当者の方がそのまま日常業務で使えます。</p></details>
       <details><summary>成果はどのように確認できますか？</summary><p>導入の最初に、事業の目標または課題と、それを測る指標を御社と一緒に決めます。毎月のレポートで進捗を確認しながら、Skillや施策を改善していきます。</p></details>
       <details><summary>社内の情報をAIに入れても大丈夫でしょうか？</summary><p>基盤構築の段階で、入力してよい情報の範囲や確認手順をガバナンスとして定めます。公開前には必ず御社担当者が承認するフローを組み込みます。</p></details>
-      <details><summary>費用はどのくらいかかりますか？</summary><p>ご支援の範囲や期間によって異なります。</p></details>
+      <details><summary>費用はどのくらいかかりますか？</summary><p>支援する業務の範囲と期間によって変わるため、一律の金額は掲載していません。費用は「基盤構築（一括）」と「発展的パートナーシップ（月額）」の2つで構成され、対象とする業務領域の数、Skillの本数、研修やレポートの頻度によって決まります。<br><br>はじめに広報業務の棚卸しをして、必要な範囲を決めてからお見積りします。<b>資料のご請求、オンラインでのご相談、PR企画案の作成までは、費用はいただきません</b>（いずれもお申し込み内容を確認のうえお受けしています）。<br><br>ご予算の目安が決まっている場合は、その範囲でできる設計をお持ちします。なお、Claude（Team／Enterprise等）の利用料は御社とAnthropic社（または正規代理店）との直接契約となるため、どかんの費用には含まれません。</p></details>
     </div>
   </div>
 </section>
