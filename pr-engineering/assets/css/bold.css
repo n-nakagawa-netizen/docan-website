@@ -392,3 +392,69 @@ section.s{position:relative;overflow:hidden}
 
 /* 資料の目次に小見出しを付けて、宙に浮かないようにする */
 .toc-head{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 4px}
+
+/* ============================================================
+   2026-12-09 「基本ストーリー」の図（導入の進め方と差し替え）
+   ============================================================ */
+
+/* 「基本ストーリー」の図（導入の進め方と差し替え） */
+.story{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:clamp(26px,3.6vw,52px);
+  align-items:start;
+}
+
+/* 左：上から下への4段 */
+.story-flow{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.story-flow li{
+  position:relative;
+  background:var(--slate);
+  border-radius:var(--r-sm);
+  padding:22px clamp(18px,2vw,26px);
+  display:grid;
+  grid-template-columns:minmax(0,13.5em) minmax(0,1fr);
+  gap:6px 20px;
+  align-items:center;
+}
+.story-flow b{font-size:clamp(15px,1.5vw,18px);font-weight:700;color:var(--ink);letter-spacing:.01em}
+.story-flow span{font-size:13.5px;line-height:1.8;color:var(--ink)}
+/* 上から下へ、少しずつ薄くする */
+.story-flow li:nth-child(3){background:#C4D4DA}
+.story-flow li:nth-child(4){background:var(--sky)}
+/* 核になる段だけ濃い面に */
+.story-flow li.is-key{background:var(--accent-strong)}
+.story-flow li.is-key b{color:#fff;font-size:clamp(17px,1.8vw,21px)}
+.story-flow li.is-key span{color:rgba(255,255,255,.9)}
+/* 段と段をつなぐ矢印 */
+.story-flow li:not(:last-child)::before{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  bottom:-19px;width:1.5px;height:12px;background:var(--slate-deep);
+}
+.story-flow li:not(:last-child)::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  bottom:-25px;width:0;height:0;
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:7px solid var(--slate-deep);
+}
+
+/* 右：起きること と、どかんの支援 */
+.story-side{display:grid;gap:clamp(22px,2.6vw,34px)}
+.story-risk h3{font-size:clamp(15px,1.5vw,18px);line-height:1.6}
+.story-risk ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px;font-size:14px}
+.story-risk li{display:grid;grid-template-columns:1.1em minmax(0,1fr);line-height:1.85}
+.story-risk li::before{content:"・";color:var(--slate-deep)}
+.story-support{
+  background:var(--sky);border-radius:var(--r);
+  padding:clamp(20px,2.4vw,30px);
+}
+.story-support h3{margin-top:12px;font-size:clamp(15px,1.5vw,18px);line-height:1.6}
+.story-support p{margin-top:12px;font-size:14px;line-height:1.95}
+
+@media (max-width:860px){
+  .story{grid-template-columns:1fr;gap:34px}
+  .story-flow li{grid-template-columns:1fr;gap:6px;padding:18px 20px}
+}
+
+/* OUR SUPPORT は、参考イメージに合わせて丸い囲みを外す */
+.story-support .label{background:none;padding:0;border-radius:0;letter-spacing:.18em}

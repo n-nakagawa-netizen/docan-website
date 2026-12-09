@@ -10,9 +10,11 @@
   // どこまで読まれているかの計測（GA4）。個人を特定する情報は送らない
   // ・section_view：各セクションが画面に入ったら1回だけ。どのセクションで読むのをやめたかが分かる
   // ・scroll_depth：ページ全体の25/50/75/100%到達
+  // 番号は並び順。06（サービス）は2026-12-09に削除したので欠番のままにして、
+  // 過去のデータと番号がずれないようにしている
   var SECTION_NAMES = {
-    pain:"01 課題", why:"02 なぜ今", about:"03 提案", approach:"04 進め方",
-    skills:"05 Skill", service:"06 サービス", exec:"07 導入のご判断",
+    pain:"01 課題", why:"02 なぜ今", about:"03 提案", approach:"04 基本ストーリー",
+    skills:"05 Skill", exec:"07 導入のご判断",
     request:"08 資料請求", faq:"09 よくあるご質問"
   };
   if(window.IntersectionObserver){
