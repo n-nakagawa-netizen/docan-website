@@ -566,6 +566,48 @@ footer { margin-top: auto; padding-top: 90px; display: flex; align-items: end; j
   .news-card-title { font-size: 17px; }
 }
 
+/* PRエンジニアリングLPへの追従CTA（2026-12-12）。クリックで別タブ */
+.pr-sticky {
+  position: fixed; right: var(--pad); bottom: 24px; z-index: 85;
+  max-width: min(620px, calc(100vw - var(--pad) * 2));
+  display: flex; align-items: center; gap: 18px;
+  padding: 14px 16px 14px 24px; border-radius: 100px;
+  background: var(--ink); color: #fff;
+  box-shadow: 0 18px 44px rgba(40,49,54,.26);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .45s ease, transform .45s ease, visibility .45s ease;
+}
+.pr-sticky.is-in { opacity: 1; visibility: visible; transform: none; }
+.pr-sticky-t { margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: .01em; text-wrap: pretty; }
+.pr-sticky-t b { font-weight: 700; }
+.pr-sticky .button {
+  min-width: 0; min-height: 46px; flex: none; gap: 14px; padding: 0 20px;
+  background: #fff; color: var(--ink); white-space: nowrap;
+}
+.pr-sticky-close {
+  position: absolute; top: -9px; right: -9px; width: 26px; height: 26px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 100px;
+  background: var(--paper); color: var(--ink);
+  font-size: 15px; line-height: 1; cursor: pointer; padding: 0;
+}
+.pr-sticky-close:hover { background: #fff; }
+@media (max-width: 860px) {
+  /* 横並びのままだと文字がつぶれるので、狭い画面では縦に積む */
+  .pr-sticky {
+    left: var(--pad); right: var(--pad); max-width: none;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    flex-direction: column; align-items: stretch; gap: 12px;
+    padding: 16px 18px; border-radius: 22px;
+  }
+  .pr-sticky-t { font-size: 12.5px; line-height: 1.65; }
+  .pr-sticky-t br { display: none; }
+  .pr-sticky .button { width: 100%; min-height: 44px; justify-content: center; gap: 12px; font-size: 12.5px; }
+  .pr-sticky-close { top: -10px; right: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-sticky { transition: none; }
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <!-- 自分の閲覧の除外：?notrack=1 を一度開いたブラウザでは GA4・Clarity を動かさない（?notrack=0 で解除）。印はそのブラウザの localStorage にだけ残す -->
@@ -1031,6 +1073,12 @@ footer { margin-top: auto; padding-top: 90px; display: flex; align-items: end; j
     </section>
   </main>
 
+  <div class="pr-sticky" id="prStickyCta" hidden>
+    <p class="pr-sticky-t">AIで広報の仕組みをつくる<b>PRエンジニアリング</b>。<br>PR企画案の無料作成を受付中です。</p>
+    <a class="button" id="prStickyLink" href="/pr-engineering/" target="_blank" rel="noopener">特別サイトを見る <span>→</span></a>
+    <button class="pr-sticky-close" id="prStickyClose" type="button" aria-label="この案内を閉じる">×</button>
+  </div>
+
   <script>
 (() => {
   const bodyPath = document.getElementById('tubeBodyPath');
@@ -1223,6 +1271,52 @@ footer { margin-top: auto; padding-top: 90px; display: flex; align-items: end; j
       grid.innerHTML = '<div class="news-error"><a href="https://note.com/docan_inc" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor;">note で最新記事を読む ↗</a></div>';
     });
 })();
+
+  // PRエンジニアリングLPへの追従CTA。イントロを過ぎたら出し、お問い合わせまで来たら引っ込める。
+  // 閉じたら、そのタブの間は出さない（sessionStorage）。
+  (() => {
+    const cta = document.getElementById('prStickyCta');
+    if (!cta) return;
+    const closeBtn = document.getElementById('prStickyClose');
+    const link = document.getElementById('prStickyLink');
+    const KEY = 'prStickyClosed';
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (dismissed) { cta.remove(); return; }
+    // hidden はJSが無いときのための初期値。ここから先は is-in だけで出し入れする
+    // （requestAnimationFrame や setTimeout に頼ると、タブが裏にあるときに状態が固まる）
+    cta.hidden = false;
+
+    const intro = document.getElementById('intro');
+    const contact = document.getElementById('contact');
+    let start = 600, end = Infinity;
+
+    const measure = () => {
+      if (intro) start = intro.offsetTop + 200;
+      if (contact) end = contact.offsetTop - 200;
+    };
+
+    const sync = () => {
+      const y = window.scrollY;
+      cta.classList.toggle('is-in', y > start && y < end);
+    };
+
+    closeBtn.addEventListener('click', () => {
+      cta.classList.remove('is-in');
+      setTimeout(() => cta.remove(), 450);
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      if (window.gtag) gtag('event', 'cta_dismiss', { cta_text: 'PRエンジニアリング追従CTA' });
+    });
+
+    link.addEventListener('click', () => {
+      if (window.gtag) gtag('event', 'cta_click', { cta_text: '特別サイトを見る（追従CTA）', link_url: '/pr-engineering/' });
+    });
+
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', () => { measure(); sync(); });
+    window.addEventListener('load', () => { measure(); sync(); });
+    measure(); sync();
+  })();
 
 </script>
 </body>
