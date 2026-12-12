@@ -131,6 +131,18 @@
       });
     });
     syncWant();   // 初期表示。既定の選択なので計測しない
+
+    // 「無料でつくる」など、入口を指定したボタンから来た人は、その入口を選んだ状態にする
+    document.querySelectorAll("a[data-want]").forEach(function(a){
+      a.addEventListener("click", function(){
+        var r=f.querySelector('input[name="want"][value="'+a.dataset.want+'"]');
+        if(r && !r.checked){
+          r.checked=true;
+          syncWant();
+          track("contact_option_select",{contact_option:r.value});
+        }
+      });
+    });
   }
   f.addEventListener("submit",function(e){
     e.preventDefault();
