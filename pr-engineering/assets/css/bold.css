@@ -326,17 +326,16 @@ section.s{position:relative;overflow:hidden}
 }
 .plan-steps li{
   counter-increment:ps;display:grid;grid-template-columns:2.2em minmax(0,1fr);
-  gap:2px 10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;
+  align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;
 }
 .plan-steps li:last-child{border-bottom:none;padding-bottom:0}
 .plan-steps li::before{
-  content:counter(ps,decimal-leading-zero);grid-row:span 2;margin-top:2px;
+  content:counter(ps,decimal-leading-zero);
   font-family:var(--f-mono);font-size:11px;color:var(--accent);
   background:var(--accent-soft);border-radius:999px;
   width:2em;height:2em;display:flex;align-items:center;justify-content:center;
 }
 .plan-steps b{color:var(--ink);font-weight:700}
-.plan-steps span{display:block;margin-top:5px;font-size:13px;color:var(--body);line-height:1.85}
 .plan-note{
   margin-top:20px;padding:16px 18px;background:var(--sky);border-radius:var(--r-sm);
   font-size:13.5px;line-height:1.9;color:var(--ink);
