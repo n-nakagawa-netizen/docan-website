@@ -347,7 +347,7 @@ footer .fl{display:flex;flex-direction:column;gap:16px}
 .pr-sticky-close:hover{background:#fff}
 @media (max-width:760px){
   .pr-sticky{left:var(--pad);right:var(--pad);max-width:none;
-    bottom:calc(70px + env(safe-area-inset-bottom));
+    bottom:calc(16px + env(safe-area-inset-bottom));
     flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px;border-radius:22px}
   .pr-sticky-t{font-size:12.5px;line-height:1.65}
   .pr-sticky-t br{display:none}
@@ -360,6 +360,8 @@ footer .fl{display:flex;flex-direction:column;gap:16px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
 @media (max-width:1000px){
+  /* 話題の帯は、狭い画面ではラベルを上に出して縦に積む */
+  .topic{grid-template-columns:1fr;gap:10px;padding:22px 20px}
   .nav{display:none}
   .menubtn{display:flex}
   .mnav{display:flex}
