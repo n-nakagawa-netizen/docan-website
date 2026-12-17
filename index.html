@@ -141,7 +141,14 @@ nav a:hover::after, .contact-link:hover::after { width: 100%; }
 .tube-depth { fill: none; stroke: url(#tubeBody); stroke-width: 170; mask: url(#tubeDepthMask); filter: url(#tubeShadow); }
 .tube-glint { fill: none; stroke: url(#tubeGlint); stroke-width: 10; opacity: .64; transform: translate(-6px, -23px); }
 
-.hero-copy { position: absolute; left: var(--pad); top: 41%; transform: translateY(-48%); z-index: 4; width: min(770px, 60vw); }
+/* ヒーローは画面より76px高いので、ヒーロー基準で % を取るとボタンが画面の外に出る。
+   ヘッダーの下からSCROLLの手前までの「実際に見える範囲」の中で天地をそろえる（2026-12-17） */
+.hero-copy {
+  position: absolute; left: var(--pad); z-index: 4; width: min(770px, 60vw);
+  top: 104px; height: calc(100svh - 214px);
+  min-height: fit-content;   /* 画面が低いときは中身より縮めず、ヘッダーに食い込ませない */
+  display: flex; flex-direction: column; justify-content: center;
+}
 .eyebrow, .section-label { margin: 0 0 20px; font-size: 12px; font-weight: 700; letter-spacing: .22em; }
 .hero h1 { margin: 0; font-size: clamp(42px, 5.2vw, 82px); line-height: 1.23; letter-spacing: -.055em; font-weight: 700; }
 .hero h1 .accent-phrase { position: relative; z-index: 1; }
