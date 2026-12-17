@@ -68,6 +68,9 @@
 }
 </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
   <style>
 :root {
   --sky: #dbe9ee;
@@ -608,6 +611,45 @@ footer { margin-top: auto; padding-top: 90px; display: flex; align-items: end; j
 @media (prefers-reduced-motion: reduce) {
   .pr-sticky { transition: none; }
 }
+/* ============================================================
+   書体とウェイトの振れ幅（2026-12-17）
+   Hiragino / Yu Gothic は中間の太さを持たないため、見出しに
+   600 / 620 / 650 / 700 と指定しても画面上は実質2種類に潰れ、
+   強弱が出ていなかった。Noto Sans JP を読み込み、本文 500 /
+   中見出し 700 / 大見出し 900 に振り直して差をつける。
+   ============================================================ */
+body {
+  font-family: "Noto Sans JP", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 500;
+}
+/* 大見出し。900 だと -.055em では字がぶつかるので少しゆるめる */
+.hero h1,
+.intro h2,
+.section-head h2,
+.detail-title h2,
+.vision-content h2,
+.about-title h2,
+.contact h2 { font-weight: 900; letter-spacing: -.035em; }
+
+/* 中見出し。本文 500 との間に一段おく */
+.service-row h3,
+.case-card h3,
+.special-menu h3,
+.news-card-title { font-weight: 700; letter-spacing: -.02em; }
+
+/* 文中の強調は 900。本文 500 との開きで読む速度が変わる */
+p strong, p b, li strong, li b { font-weight: 900; }
+
+/* 小さいラベル・番号は 700＋広い字間のまま */
+.eyebrow, .section-label, .detail-number,
+.case-card > span, .special-menu > span,
+.topics-date, .news-sub-label { font-weight: 700; }
+
+/* リード文 */
+.hero-lead, .intro-body, .detail-lead { font-weight: 500; }
+
+/* 小さい本文は 500 だと黒くなりすぎるので 400 に戻す */
+.case-card p, .special-menu p, .fine, footer { font-weight: 400; }
 </style>
 <!-- Google tag (gtag.js) -->
 <!-- 自分の閲覧の除外：?notrack=1 を一度開いたブラウザでは GA4・Clarity を動かさない（?notrack=0 で解除）。印はそのブラウザの localStorage にだけ残す -->
